@@ -1,0 +1,16 @@
+@echo off
+
+set cities=bangalore mangalore mysore kochi trivandrum thrissur hyderabad mumbai pune gurgaon noida lucknow chennai coimbatore ajmer delhi-ncr
+set brands=maruti hyundai honda tata toyota mahindra kia renault ford nissan skoda volkswagen chevrolet fiat mg jeep audi bmw mercedes-benz jaguar land-rover volvo mini porsche
+
+
+for %%c in (%cities%) do (
+    for %%b in (%brands%) do (
+        echo Running for %%b in %%c
+        python cars24_scraper.py %%c %%b
+        timeout /t 5 >nul
+    )
+)
+
+echo Done scraping all cities and brands!
+pause
